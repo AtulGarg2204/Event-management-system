@@ -4,6 +4,8 @@ import MaintainUser from './MaintainUser';
 import MaintainVendor from './MaintainVendor';
 import AddMembershipForVendor from './AddMembershipForVendor';
 import UpdateMembershipForVendor from './UpdateMembershipForVendor';
+import AdminReports from './AdminReports';
+import AdminTransactions from './AdminTransactions';
 
 const AdminDashboard = () => {
   const [activeSection, setActiveSection] = useState('main');
@@ -64,6 +66,19 @@ const AdminDashboard = () => {
           >
             Maintain Vendor
           </button>
+          <button
+  onClick={() => setActiveSection('reports')}
+  className="bg-white hover:bg-gray-50 text-gray-700 border border-gray-300 px-8 py-6 rounded-lg font-medium transition-colors shadow-sm text-lg"
+>
+  Reports
+</button>
+
+<button
+  onClick={() => setActiveSection('transactions')}
+  className="bg-white hover:bg-gray-50 text-gray-700 border border-gray-300 px-8 py-6 rounded-lg font-medium transition-colors shadow-sm text-lg"
+>
+  Transactions
+</button>
         </div>
 
         {/* Membership Management Section */}
@@ -98,6 +113,10 @@ const AdminDashboard = () => {
         return <AddMembershipForVendor onBack={() => setActiveSection('main')} />;
       case 'updateMembershipForVendor':
         return <UpdateMembershipForVendor onBack={() => setActiveSection('main')} />;
+        case 'reports':
+  return <AdminReports onBack={() => setActiveSection('main')} />;
+case 'transactions':
+  return <AdminTransactions onBack={() => setActiveSection('main')} />;
       default:
         return renderMainDashboard();
     }

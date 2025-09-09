@@ -2,7 +2,7 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
 const authMiddleware = require('../middleware/auth');
-
+const Transaction=require('../models/Transaction');
 const router = express.Router();
 
 // Middleware to check if user is admin
@@ -13,6 +13,19 @@ const adminOnly = (req, res, next) => {
   next();
 };
 
+router.get('/transactions', authMiddleware, async (req, res) => {
+  console.log("hello - route started");
+  try {
+    console.log("About to query transactions...");
+    const transactions = await Transaction.find({}).sort({ createdAt: -1 });
+    console.log("Query completed, found:", transactions.length, "transactions");
+    res.json({ transactions });
+    console.log("hello1 - response sent");
+  } catch (error) {
+    console.log("ERROR in transactions route:", error.message);
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+});;
 // Get all users
 router.get('/users', authMiddleware, adminOnly, async (req, res) => {
   try {
