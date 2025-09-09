@@ -2,6 +2,7 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
+
 const UserSchema = new mongoose.Schema({
   name: {
     type: String,
@@ -28,17 +29,13 @@ const UserSchema = new mongoose.Schema({
     type: String,
     enum: ['catering', 'florist', 'decoration', 'lighting'],
     required: function() {
-      return this.role === 'vendor'; // Vendor has category
+      return this.role === 'vendor';
     }
   },
-   membershipType: {
-    type: String,
-    enum: ['Basic', 'Premium', 'Gold'],
-    default: 'Basic'
-  },
+  
   membershipDuration: {
     type: String,
-    enum: ['6 months', '1 year'],
+    enum: ['6 months', '1 year', '2 years'],
     default: '6 months'
   },
   membershipStartDate: {
@@ -49,12 +46,16 @@ const UserSchema = new mongoose.Schema({
     type: Date,
     default: function() {
       const startDate = this.membershipStartDate || new Date();
-      const duration = this.membershipDuration === '1 year' ? 365 : 180;
-      return new Date(startDate.getTime() + (duration * 24 * 60 * 60 * 1000));
+      let days;
+      switch(this.membershipDuration) {
+        case '1 year': days = 365; break;
+        case '2 years': days = 730; break;
+        default: days = 180; // 6 months
+      }
+      return new Date(startDate.getTime() + (days * 24 * 60 * 60 * 1000));
     }
   }
-}, 
-{
+}, {
   timestamps: true
 });
 

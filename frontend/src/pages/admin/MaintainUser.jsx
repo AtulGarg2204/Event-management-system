@@ -26,7 +26,7 @@ const MaintainUser = ({ onBack }) => {
   });
 
   const membershipTypes = ['Basic', 'Premium', 'Gold'];
-  const membershipDurations = ['6 months', '1 year'];
+  const membershipDurations = ['6 months', '1 year', '2 year'];
 
   useEffect(() => {
     fetchUsers();
@@ -232,18 +232,7 @@ const MaintainUser = ({ onBack }) => {
                     required
                   />
                   
-                  <select
-                    value={userForm.membershipType}
-                    onChange={(e) => setUserForm({...userForm, membershipType: e.target.value})}
-                    className="w-full border border-gray-300 px-4 py-3 rounded-md focus:outline-none focus:ring-2 focus:ring-green-300"
-                    required
-                  >
-                    <option value="">Select Membership Type</option>
-                    {membershipTypes.map(type => (
-                      <option key={type} value={type}>{type}</option>
-                    ))}
-                  </select>
-                  
+                
                   <select
                     value={userForm.membershipDuration}
                     onChange={(e) => setUserForm({...userForm, membershipDuration: e.target.value})}
@@ -314,16 +303,7 @@ const MaintainUser = ({ onBack }) => {
                     required
                   />
                   
-                  <select
-                    value={updateForm.membershipType}
-                    onChange={(e) => setUpdateForm({...updateForm, membershipType: e.target.value})}
-                    className="w-full border border-gray-300 px-4 py-3 rounded-md focus:outline-none focus:ring-2 focus:ring-green-300"
-                  >
-                    <option value="">Select Membership Type</option>
-                    {membershipTypes.map(type => (
-                      <option key={type} value={type}>{type}</option>
-                    ))}
-                  </select>
+                
                   
                   <select
                     value={updateForm.membershipDuration}

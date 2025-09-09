@@ -28,8 +28,8 @@ const MaintainVendor = ({ onBack }) => {
   });
 
   const categories = ['Catering', 'Florist', 'Decoration', 'Lighting'];
-  const membershipTypes = ['Basic', 'Premium', 'Gold'];
-  const membershipDurations = ['6 months', '1 year'];
+
+  const membershipDurations = ['6 months', '1 year','2 year'];
 
   useEffect(() => {
     fetchVendors();
@@ -250,17 +250,7 @@ const MaintainVendor = ({ onBack }) => {
                     ))}
                   </select>
                   
-                  <select
-                    value={vendorForm.membershipType}
-                    onChange={(e) => setVendorForm({...vendorForm, membershipType: e.target.value})}
-                    className="w-full border border-gray-300 px-4 py-3 rounded-md focus:outline-none focus:ring-2 focus:ring-green-300"
-                    required
-                  >
-                    <option value="">Select Membership Type</option>
-                    {membershipTypes.map(type => (
-                      <option key={type} value={type}>{type}</option>
-                    ))}
-                  </select>
+                 
                   
                   <select
                     value={vendorForm.membershipDuration}
@@ -344,17 +334,7 @@ const MaintainVendor = ({ onBack }) => {
                       <option key={category} value={category.toLowerCase()}>{category}</option>
                     ))}
                   </select>
-                  
-                  <select
-                    value={updateForm.membershipType}
-                    onChange={(e) => setUpdateForm({...updateForm, membershipType: e.target.value})}
-                    className="w-full border border-gray-300 px-4 py-3 rounded-md focus:outline-none focus:ring-2 focus:ring-green-300"
-                  >
-                    <option value="">Select Membership Type</option>
-                    {membershipTypes.map(type => (
-                      <option key={type} value={type}>{type}</option>
-                    ))}
-                  </select>
+                
                   
                   <select
                     value={updateForm.membershipDuration}

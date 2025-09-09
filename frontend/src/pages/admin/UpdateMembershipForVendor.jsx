@@ -13,7 +13,7 @@ const UpdateMembershipForVendor = ({ onBack }) => {
   const [success, setSuccess] = useState('');
 
   const membershipTypes = ['Basic', 'Premium', 'Gold'];
-  const membershipDurations = ['6 months', '1 year'];
+  const membershipDurations = ['6 months', '1 year','2 year'];
 
   useEffect(() => {
     fetchVendors();
@@ -119,20 +119,7 @@ const UpdateMembershipForVendor = ({ onBack }) => {
             )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Membership Type</label>
-                <select
-                  value={formData.membershipType}
-                  onChange={(e) => setFormData({...formData, membershipType: e.target.value})}
-                  className="w-full border border-gray-300 px-4 py-3 rounded-md focus:outline-none focus:ring-2 focus:ring-green-300"
-                  required
-                >
-                  <option value="">Select membership type...</option>
-                  {membershipTypes.map(type => (
-                    <option key={type} value={type}>{type}</option>
-                  ))}
-                </select>
-              </div>
+             
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">Duration</label>

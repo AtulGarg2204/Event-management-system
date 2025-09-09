@@ -43,8 +43,6 @@ const AddNewItem = ({ onBack }) => {
     setError('');
     setSuccess('');
 
-    // For now, we'll use the base64 image data
-    // In production, you'd upload to a file storage service like AWS S3
     const productData = {
       name: formData.name,
       price: formData.price,

@@ -6,11 +6,14 @@ const RegisterUser = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    password: ''
+    password: '',
+    membershipDuration: '6 months' // Default to 6 months as per requirements
   });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+
+  const membershipDurations = ['6 months', '1 year', '2 years'];
 
   const handleChange = (e) => {
     setFormData({
@@ -61,6 +64,7 @@ const RegisterUser = () => {
 
         <div className="bg-blue-300 text-center py-3 mb-6 rounded">
           <h1 className="text-lg font-medium text-gray-800">Event Management System</h1>
+          <p className="text-sm text-gray-600 mt-1">User Registration</p>
         </div>
 
         {/* Error Message */}
@@ -82,7 +86,7 @@ const RegisterUser = () => {
               value={formData.name}
               onChange={handleChange}
               className="flex-1 bg-blue-100 border border-blue-300 px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="User"
+              placeholder="Enter your name"
               required
             />
           </div>
@@ -97,7 +101,7 @@ const RegisterUser = () => {
               value={formData.email}
               onChange={handleChange}
               className="flex-1 bg-blue-100 border border-blue-300 px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="User"
+              placeholder="Enter your email"
               required
             />
           </div>
@@ -112,9 +116,27 @@ const RegisterUser = () => {
               value={formData.password}
               onChange={handleChange}
               className="flex-1 bg-blue-100 border border-blue-300 px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="User"
+              placeholder="Enter password"
               required
             />
+          </div>
+
+          {/* Membership Duration Selection */}
+          <div className="flex items-center space-x-4">
+            <label className="bg-green-600 text-white px-4 py-2 rounded w-24 text-center text-sm">
+              Duration
+            </label>
+            <select
+              name="membershipDuration"
+              value={formData.membershipDuration}
+              onChange={handleChange}
+              className="flex-1 bg-green-100 border border-green-300 px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+              required
+            >
+              {membershipDurations.map(duration => (
+                <option key={duration} value={duration}>{duration}</option>
+              ))}
+            </select>
           </div>
 
           {/* Submit Button */}
